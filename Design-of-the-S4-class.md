@@ -25,4 +25,4 @@ This should be fairly obvious - getter or setter functions for the `reducedDim` 
 
 ## Extracting size factors
 
-Size factors are widely used for normalization, so it's useful to have methods to set or get them. We propose to define a method `sizeFactors(x, type="Y")`, which will get/set `colData(x)$size_factor_Y`. If `type=NULL`, it will instead get/set `colData(x)$size_factor`. The use of `type` allows multiple types of size factors to be stored, e.g., for separate normalization of spike-in transcripts.
+Size factors are widely used for normalization, so it's useful to have methods to set or get them. A set of size factors will contain one value for each cell, so it is natural to store these in the `colData` of the object. To standardize the name of the field, we propose to define a method `sizeFactors(x, type="Y")`, which will get/set `colData(x)$size_factor_Y`. If `type=NULL`, the method will instead get/set `colData(x)$size_factor`. The use of `type` allows multiple types of size factors to be stored, e.g., for separate normalization of spike-in transcripts.
