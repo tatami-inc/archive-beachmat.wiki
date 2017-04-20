@@ -2,10 +2,10 @@
 
 The _beachmat_ package has two complementary aims:
 
-1. To define a S4 container for storing single-cell sequencing data.
-2. To define a C++ API for accessing matrix data in native code.
+1. To define a S4 container for storing single-cell sequencing data. This will improve interoperability between packages that perform analysis of these data.
+2. To define a C++ API for accessing matrix data in native code. This will support a variety of matrix types (e.g., sparse or file-backed matrices) in a consistent manner.
 
-The idea is for package developers to store single-cell data using (1) and access it efficiently using (2). Complex operations can often be more time- or memory-efficient when implemented in native code, which is important for scalability to large single-cell data sets.
+The idea is for package developers to store single-cell data using (1) and access it using (2). This is motivated by the increasing size of single-cell data sets. Complex operations are often more time- or memory-efficient when implemented in native code, improving the scalability of the data analysis.
 
 # What this package is not
 
