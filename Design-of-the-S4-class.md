@@ -17,8 +17,6 @@ However, we would like to standardize the name of the field so as to standardize
 - `isSpike(x, type="Y") <- y` will set `rowData(x)$is_spike_Y` to the logical vector `y`, and will add `"Y"` to `metadata(y)$spike_names`. Integer and character vectors can also be coerced into logical vectors.
 - `isSpike(x, type="Y")` will return `rowData(x)$is_spike_Y`. If `type=NULL`, the union of all vectors named by  `metadata(y)$spike_names` will be returned, e.g., if there is more than one spike-in set.
 
-Spike-in concentrations aren't as commonly used in data analysis, but we can accommodate them as a numeric vector in the `rowData`. Entries for all non-spike-in rows are simply set to `NA`. It is not clear if we need an explicit method for this.
-
 ## Manipulating `reducedDim`
 
 This should be fairly obvious - getter or setter functions for the `reducedDim` slot (or elements within it). We can implement `reducedDim(x, type)` to return or set the matrix associated with dimensionality reduction method `type`, and `reducedDims(x)` to get or set the entire slot.
@@ -26,3 +24,8 @@ This should be fairly obvious - getter or setter functions for the `reducedDim` 
 ## Extracting size factors
 
 Size factors are widely used for normalization, so it's useful to have methods to set or get them. A set of size factors will contain one value for each cell, so it is natural to store these in the `colData` of the object. To standardize the name of the field, we propose to define a method `sizeFactors(x, type="Y")`, which will get/set `colData(x)$size_factor_Y`. If `type=NULL`, the method will instead get/set `colData(x)$size_factor`. The use of `type` allows multiple types of size factors to be stored, e.g., for separate normalization of spike-in transcripts.
+
+# Anti-thoughts
+
+- Spike-in concentrations aren't as commonly used in data analysis, but we can accommodate them as a numeric vector in the `rowData`. Entries for all non-spike-in rows are simply set to `NA`. Not clear if we need an explicit method for this.
+- It would seem neater to have _all_ spike-in data stored in a separate slot, including counts, normalized expression, log-expression, and row/column metadata. The problem is that it is difficult to synchronize assay types between the spike-in slot and the main class. Operations that add/delete assay types in the main class have to be repeated on the spike-in slot; it is not clear how this can be guaranteed, other than throwing validity errors. Subsetting on spike-in rows also becomes difficult because you need to reach inside the object.
