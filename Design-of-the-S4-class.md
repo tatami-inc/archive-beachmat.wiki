@@ -5,6 +5,7 @@ As the name suggests, the `SingleCellExperiment` class will store single-cell da
 The class definition will include the additional slots:
 
 - `reducedDim`: A `SimpleList` object containing coordinates of cells in low-dimensional space. Each element of this object is a matrix of coordinates from a different type of dimensionality reduction, e.g., PCA, _t_-SNE or diffusion map. Each matrix should have number of columns equal to the number of cells, which is preserved by subsetting and enforced by validity checks.
+- `version`: A character vector slot specifying the package version used to construct the object. This is necessary in case we change the recommended fields between package versions. If we do, we can modify the validity methods to throw upon encountering an old object, thus forcing users to upgrade their objects to use the new fields (by calling an appropriate `upgrade` function).
 
 # Defining additional methods
 
