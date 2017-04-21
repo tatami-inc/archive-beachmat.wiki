@@ -4,6 +4,6 @@ Here, we are treating matrices as data containers only. The API will provide met
 
 # What we currently need
 
-- Someone who is better at writing `configure.ac` scripts, if we need to rely on `hdf5` being installed.
+- Someone who is better at writing `configure.ac` scripts, if we need to rely on `libhdf5_cpp` being installed in some place visible to the linker.
 - Alternatively, rewriting _rhdf5_ to provide C++ libraries and headers that can be linked against, which would allow us to avoid the need to write `configure` scripts completely.
 - Someone who can write and test `Makevars.win` on a Windows machine.
